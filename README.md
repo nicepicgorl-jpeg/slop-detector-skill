@@ -18,7 +18,7 @@ A Claude skill that audits written content for signs of AI-generated "slop". It 
 
 ### Claude (web, desktop or mobile app)
 
-1. Download **[`dist/slop-detector.zip`](dist/slop-detector.zip)** from this repository (open the file on GitHub and use the download button).
+1. Download **[`dist/slop-detector.zip`](slop-detector-skill/slop-detector-skill/dist)** from this repository (open the file on GitHub and use the download button).
 2. In Claude, open your settings, find the **Skills** section (under Capabilities, depending on your plan and app version) and upload the zip.
 3. Make sure the skill is switched on.
 
@@ -78,7 +78,7 @@ Texts under 150 words get "low confidence", and densities are computed as if the
 
 ## Sample reports
 
-All samples in [`examples/inputs`](examples/inputs) are **synthetic**, written for this repository. The AI-style sample is deliberately exaggerated.
+All samples in [`examples/inputs`](slop-detector-skill/slop-detector-skill/examples/inputs) are **synthetic**, written for this repository. The AI-style sample is deliberately exaggerated.
 
 ```text
 AI band           generic  words  file
@@ -90,7 +90,7 @@ AI band           generic  words  file
 
 ### 1. AI-style blog post (deliberately dense)
 
-Full report: [`examples/reports/ai_style_blog.md`](examples/reports/ai_style_blog.md)
+Full report: [`examples/reports/ai_style_blog.md`](slop-detector-skill/slop-detector-skill/examples/reports/ai_style_blog.md)
 
 ```text
 SLOP AUDIT - examples/inputs/ai_style_blog.md
@@ -134,7 +134,7 @@ Not scored (page: ineffective indicators): perfect grammar, formal/'fancy' regis
 
 ### 2. Generic, padded copy (low AI score, high generic score)
 
-This text has none of the AI vocabulary, but nearly every paragraph could be pasted into any article about any business. Full report: [`examples/reports/generic_padded.md`](examples/reports/generic_padded.md)
+This text has none of the AI vocabulary, but nearly every paragraph could be pasted into any article about any business. Full report: [`examples/reports/generic_padded.md`](slop-detector-skill/slop-detector-skill/examples/reports/generic_padded.md)
 
 ```text
 SLOP AUDIT - examples/inputs/generic_padded.md
@@ -163,7 +163,7 @@ Not scored (page: ineffective indicators): perfect grammar, formal/'fancy' regis
 
 ### 3. Human-style blog post
 
-Specific numbers, names, a stated uncertainty and an admitted mistake. Full report: [`examples/reports/human_blog.md`](examples/reports/human_blog.md)
+Specific numbers, names, a stated uncertainty and an admitted mistake. Full report: [`examples/reports/human_blog.md`](slop-detector-skill/slop-detector-skill/examples/reports/human_blog.md)
 
 ```text
 SLOP AUDIT - examples/inputs/human_blog.md
@@ -186,7 +186,7 @@ Not scored (page: ineffective indicators): perfect grammar, formal/'fancy' regis
 
 ### 4. Pasted chatbot leftovers
 
-Full report: [`examples/reports/leftover_artifacts.md`](examples/reports/leftover_artifacts.md)
+Full report: [`examples/reports/leftover_artifacts.md`](slop-detector-skill/slop-detector-skill/examples/reports/leftover_artifacts.md)
 
 ```text
 SLOP AUDIT - examples/inputs/leftover_artifacts.md
@@ -235,9 +235,9 @@ Fix first:
 
 ## How it was built and calibrated
 
-- The pattern catalog comes from [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), read on 2026-12-16. Rules are tagged **page-derived** or **adapted** (added for commercial and SEO copy) in [`slop-detector/references/signs.md`](slop-detector/references/signs.md).
+- The pattern catalog comes from [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), read on 2026-12-16. Rules are tagged **page-derived** or **adapted** (added for commercial and SEO copy) in [`slop-detector/references/signs.md`](slop-detector-skill/slop-detector-skill/slop-detector/references/signs.md).
 - Weights were tuned on seven real drafts that are not included here, plus the synthetic samples. Older human marketing copy scored between 0 and 16 on the AI-pattern axis, articles with dense AI-style patterns between about 48 and 51, and a clean first-person control scored 0. **Treat all weights as provisional**; tune them on your own content.
-- The scoring logic, rule list and weights live in [`slop-detector/scripts/slop_scan.py`](slop-detector/scripts/slop_scan.py).
+- The scoring logic, rule list and weights live in [`slop-detector/scripts/slop_scan.py`](slop-detector-skill/slop-detector-skill/slop-detector/scripts/slop_scan.py).
 
 ## Known limits
 
