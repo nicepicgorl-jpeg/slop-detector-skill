@@ -1,5 +1,0 @@
-  AI band           generic  words  file
- 100 HIGH                43    350  ai_style_blog.md
- 100 HIGH + RESIDUE       0     87  leftover_artifacts.md
-  13 LOW                 29    293  generic_padded.md
-   2 LOW                  2    322  human_blog.md
